@@ -8,8 +8,7 @@
 This is a lightweight web app that fetches and displays the current temperature and wind speed for **Madurai, Tamil Nadu** using the free Open-Meteo API. If the internet connection drops or the server cannot be reached, it displays a clear fallback message instead of breaking.
 
 ## Live Demo
-[Click here to view the live app](https://github.io)
-*(Replace `YOUR-USERNAME` with your actual GitHub username after enabling GitHub Pages)*
+[https://github.com/Keerthana150509/Madurai--weather-app/settings/pages]
 
 ## How to Run It
 1. Open the Live Demo link above in any web browser.
