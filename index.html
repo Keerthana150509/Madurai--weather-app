@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madurai Live Weather</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 340px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+    .temp {
+      font-size: 44px;
+      font-weight: bold;
+      color: #0284c7;
+      margin: 12px 0;
+    }
+    .details {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .error {
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+    button {
+      background-color: #0284c7;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Madurai Weather</h1>
+    <div class="subtitle">Tamil Nadu, India (Live Data)</div>
+
+    <div id="weather-box">
+      <p>Loading weather data...</p>
+    </div>
+
+    <button onclick="getMaduraiWeather()">Refresh Weather</button>
+  </div>
+
+  <script>
+    async function getMaduraiWeather() {
+      const weatherBox = document.getElementById("weather-box");
+      weatherBox.innerHTML = "<p>Fetching latest weather...</p>";
+
+      // Coordinates for Madurai: Latitude 9.9252, Longitude 78.1198
+      const url = "https://open-meteo.com";
+
+      try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("Server error");
+        }
+
+        const data = await response.json();
+        const temp = data.current_weather.temperature;
+        const wind = data.current_weather.windspeed;
+
+        weatherBox.innerHTML = `
+          <div class="temp">${temp}°C</div>
+          <div class="details">Wind Speed: <strong>${wind} km/h</strong></div>
+        `;
+      } catch (error) {
+        weatherBox.innerHTML = `
+          <div class="error">
+            Weather service not reachable.<br>
+            Please check your internet connection.
+          </div>
+        `;
+      }
+    }
+
+    // Fetch weather automatically when the page loads
+    getMaduraiWeather();
+  </script>
+</body>
+</html>
