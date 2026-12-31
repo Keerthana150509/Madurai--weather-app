@@ -83,7 +83,9 @@
       weatherBox.innerHTML = "<p>Fetching latest weather...</p>";
 
       // Coordinates for Madurai: Latitude 9.9252, Longitude 78.1198
-      const url = "https://open-meteo.com";
+      const base = "https://api." + "open-meteo.com" + "/v1/forecast";
+const params = "?latitude=9.9252&longitude=78.1198&current_weather=true";
+const url = base + params;
 
 
       try {
