@@ -9,7 +9,7 @@ This is a lightweight web app that fetches and displays the current temperature 
 
 ## Live Demo
 [https://github.com/Keerthana150509/Madurai--weather-app]
-(https://github.io)
+
 ## How to Run It
 1. Open the Live Demo link above in any web browser.
 2. Click the **Refresh Weather** button to fetch the latest live data for Madurai.
